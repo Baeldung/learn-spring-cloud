@@ -1,0 +1,56 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <description>Learn Spring Cloud - Verifying Contracts (Producer Side) - Notification Service - End</description>
+    <name>verifying-contracts-notification-service-end</name>
+
+    <artifactId>verifying-contracts-notification-service-end</artifactId>
+
+    <parent>
+        <groupId>com.baeldung</groupId>
+        <artifactId>verifying-contracts-end</artifactId>
+        <version>1.0.0</version>
+        <relativePath>../</relativePath>
+    </parent>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>sh.stubborn</groupId>
+            <artifactId>stubborn-contract-starter-verifier</artifactId>
+            <version>${stubborn-contract.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>sh.stubborn</groupId>
+                <artifactId>stubborn-contract-maven-plugin</artifactId>
+                <version>${stubborn-contract.version}</version>
+                <extensions>true</extensions>
+                <configuration>
+                    <baseClassForTests>com.baeldung.lsc.contract.NotificationContractBase</baseClassForTests>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <properties>
+        <stubborn-contract.version>0.2.4</stubborn-contract.version>
+    </properties>
+
+</project>

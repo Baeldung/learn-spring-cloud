@@ -12,5 +12,11 @@
     <packaging>pom</packaging>
 
     <modules>
+        <module>defining-contracts-start</module>
+        <module>defining-contracts-end</module>
+        <module>verifying-contracts-start</module>
+        <module>verifying-contracts-end</module>
+        <module>consuming-stubs-start</module>
+        <module>consuming-stubs-end</module>
     </modules>
 </project>
