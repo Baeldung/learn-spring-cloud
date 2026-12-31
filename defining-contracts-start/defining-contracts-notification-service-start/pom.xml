@@ -17,7 +17,7 @@
     <dependencies>
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
         </dependency>
 
         <dependency>
@@ -29,7 +29,7 @@
     </dependencies>
 
     <properties>
-        <stubborn-contract.version>0.2.2</stubborn-contract.version>
+        <stubborn-contract.version>0.2.5</stubborn-contract.version>
     </properties>
 
 </project>
