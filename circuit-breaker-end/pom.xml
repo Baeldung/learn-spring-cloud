@@ -8,7 +8,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.1.0</version>
+        <version>4.2.1</version>
     </parent>
 
     <groupId>com.baeldung</groupId>
@@ -60,9 +60,9 @@
     </build>
 
     <properties>
-        <spring-cloud.version>2025.1.2</spring-cloud.version>
+        <spring-cloud.version>2026.0.1</spring-cloud.version>
         <!-- non-dependencies -->
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <java.version>25</java.version>
+        <java.version>27</java.version>
     </properties>
 </project>

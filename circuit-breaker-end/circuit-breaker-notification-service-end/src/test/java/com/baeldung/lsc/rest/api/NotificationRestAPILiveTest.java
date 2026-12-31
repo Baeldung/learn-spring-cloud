@@ -9,14 +9,14 @@ import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 
 @SpringBootTest
 public class NotificationRestAPILiveTest {
 
     private static final String BASE_URL = "http://localhost:8081/notification";
 
-    private RestTemplate restTemplate = new RestTemplate();
+    private RestClient restClient = RestClient.create();
 
     @Test
     public void givenNewNotification_whenSend_thenSuccess() {
@@ -24,10 +24,12 @@ public class NotificationRestAPILiveTest {
             "sender@testemail.com",
             "recipient@testemail.com",
             "Test Email",
-            "This is a test email."
-        );
-        ResponseEntity<NotificationDto> response =
-            restTemplate.postForEntity(BASE_URL + "/send", newNotification, NotificationDto.class);
+            "This is a test email.");
+        ResponseEntity<NotificationDto> response = restClient.post()
+            .uri(BASE_URL + "/send")
+            .body(newNotification)
+            .retrieve()
+            .toEntity(NotificationDto.class);
 
         assertSame(HttpStatus.OK, response.getStatusCode());
         assertNotNull(response.getBody());
